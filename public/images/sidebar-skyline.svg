@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <g fill="none" stroke="#d4af37" stroke-opacity="0.55" stroke-width="1.2">
+    <path d="M10 120V78h22v42M32 120V58h26v62M58 120V84h16v36M88 120V40h28v80M116 120V70h20v50M150 120V50h30v80M180 120V76h22v44M202 120V64h26v56M228 120V90h22v30"/>
+    <path d="M94 40V28l8-8 8 8v12M156 50V36l9-8 9 8v14"/>
+    <path d="M0 108C60 92 130 118 260 96" stroke-opacity="0.35"/>
+  </g>
+  <g fill="#d4af37" fill-opacity="0.35">
+    <rect x="95" y="52" width="4" height="5"/><rect x="104" y="52" width="4" height="5"/><rect x="95" y="64" width="4" height="5"/><rect x="104" y="64" width="4" height="5"/>
+    <rect x="157" y="62" width="4" height="5"/><rect x="167" y="62" width="4" height="5"/><rect x="157" y="74" width="4" height="5"/>
+    <rect x="38" y="70" width="4" height="5"/><rect x="48" y="70" width="4" height="5"/>
+  </g>
+</svg>

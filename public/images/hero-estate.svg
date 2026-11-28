@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a gated residential community at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2a20"/>
+      <stop offset="0.55" stop-color="#1b5a45"/>
+      <stop offset="0.82" stop-color="#b9a45a"/>
+      <stop offset="1" stop-color="#ecd98f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3c4" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff3c4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f6f54"/>
+      <stop offset="1" stop-color="#0e3a2b"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a3"/>
+      <stop offset="1" stop-color="#d4af37"/>
+    </linearGradient>
+    <g id="palm">
+      <path d="M0 0 C4 -90 -6 -190 4 -300" stroke="#0a2a1f" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#0a2a1f">
+        <path d="M4 -300 C-60 -330 -120 -300 -150 -250 C-100 -285 -50 -290 4 -300Z"/>
+        <path d="M4 -300 C60 -335 120 -305 150 -255 C100 -290 50 -292 4 -300Z"/>
+        <path d="M4 -300 C-40 -360 -100 -370 -140 -340 C-90 -345 -45 -330 4 -300Z"/>
+        <path d="M4 -300 C50 -365 110 -372 148 -338 C96 -345 52 -332 4 -300Z"/>
+        <path d="M4 -300 C-10 -350 0 -392 10 -420 C18 -385 14 -345 4 -300Z"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1130" cy="640" r="300" fill="url(#glow)"/>
+  <circle cx="1130" cy="640" r="46" fill="#fff6d2" opacity="0.9"/>
+  <!-- distant skyline -->
+  <g fill="#14513c" opacity="0.75">
+    <rect x="80" y="520" width="70" height="200"/><rect x="160" y="470" width="56" height="250"/>
+    <rect x="230" y="540" width="90" height="180"/><rect x="340" y="440" width="64" height="280"/>
+    <rect x="420" y="500" width="80" height="220"/><rect x="520" y="560" width="60" height="160"/>
+    <rect x="1280" y="500" width="70" height="220"/><rect x="1362" y="440" width="58" height="280"/>
+    <rect x="1436" y="520" width="84" height="200"/>
+  </g>
+  <g fill="#ecd98f" opacity="0.55">
+    <rect x="172" y="490" width="8" height="10"/><rect x="190" y="520" width="8" height="10"/><rect x="172" y="560" width="8" height="10"/>
+    <rect x="352" y="462" width="8" height="10"/><rect x="372" y="500" width="8" height="10"/><rect x="352" y="540" width="8" height="10"/>
+    <rect x="1374" y="462" width="8" height="10"/><rect x="1392" y="500" width="8" height="10"/><rect x="1374" y="560" width="8" height="10"/>
+  </g>
+  <!-- hills -->
+  <path d="M0 700 C250 640 450 690 700 660 C950 630 1250 700 1600 650 L1600 1000 L0 1000Z" fill="#0f4332"/>
+  <!-- villa -->
+  <g>
+    <rect x="560" y="520" width="520" height="190" fill="#0a2a1f"/>
+    <rect x="520" y="500" width="360" height="24" fill="#071e16"/>
+    <rect x="780" y="440" width="300" height="24" fill="#071e16"/>
+    <rect x="800" y="464" width="260" height="130" fill="#0d3326"/>
+    <rect x="590" y="548" width="270" height="140" fill="url(#glass)"/>
+    <g stroke="#0a2a1f" stroke-width="6"><path d="M680 548V688M770 548V688M590 618H860"/></g>
+    <rect x="830" y="490" width="200" height="86" fill="url(#glass)" opacity="0.9"/>
+    <g stroke="#0a2a1f" stroke-width="5"><path d="M897 490V576M963 490V576"/></g>
+    <rect x="880" y="610" width="170" height="100" fill="#0d3326"/>
+    <rect x="900" y="630" width="60" height="80" fill="#ecd98f" opacity="0.85"/>
+    <rect x="520" y="706" width="620" height="10" fill="#071e16"/>
+  </g>
+  <!-- lawn + plot layout lines -->
+  <path d="M0 740 C300 715 600 735 800 722 C1100 705 1350 735 1600 715 L1600 1000 L0 1000Z" fill="url(#lawn)"/>
+  <g stroke="#ecd98f" stroke-opacity="0.35" stroke-width="2" fill="none">
+    <path d="M0 860 C400 800 1000 800 1600 850"/>
+    <path d="M0 930 C400 870 1000 870 1600 920"/>
+    <path d="M200 1000 L560 780M520 1000 L720 780M860 1000 L880 780M1200 1000 L1060 780M1520 1000 L1230 780"/>
+  </g>
+  <!-- palms -->
+  <use href="#palm" x="300" y="790" transform="translate(0 0)"/>
+  <use href="#palm" x="1260" y="800"/>
+  <g transform="translate(150 840) scale(0.7)"><use href="#palm"/></g>
+  <g transform="translate(1440 850) scale(0.62)"><use href="#palm"/></g>
+  <!-- entrance gate -->
+  <g fill="#071e16">
+    <rect x="1180" y="700" width="46" height="110"/><rect x="1320" y="700" width="46" height="110"/>
+    <rect x="1170" y="690" width="66" height="14"/><rect x="1310" y="690" width="66" height="14"/>
+  </g>
+  <g fill="#ecd98f" opacity="0.9"><circle cx="1203" cy="684" r="6"/><circle cx="1343" cy="684" r="6"/></g>
+</svg>

@@ -1,0 +1,292 @@
+@import "tailwindcss";
+
+/*
+ * Emerald Luxury design tokens — SRS v1.2 §17 (Tables 23, 24, 25).
+ * Hex values marked "Proposed" in the SRS are labelled here too.
+ * Components use these tokens only; never raw hex.
+ */
+@theme {
+  /* Table 23 — theme colours (Mockup) */
+  --color-sidebar: #12372a;
+  --color-primary: #1f6f54;
+  --color-accent: #d4af37;
+  --color-page: #f7f8f4;
+  --color-card: #ffffff;
+  --color-ink: #1f2937;
+  --color-muted: #6b7280;
+  --color-success: #16a34a;
+  --color-pending: #f59e0b;
+  --color-alert: #dc2626;
+  --color-info: #2563eb;
+
+  /* Derived shades — Proposed (not in SRS): hover / border / focus */
+  --color-primary-hover: #185a44;
+  --color-primary-soft: #e6f1ec;
+  --color-line: #e4e7e0;
+  --color-table-head: #f3f5f0;
+  --color-sidebar-hover: #1b4a39;
+  --color-accent-soft: #ecd98f;
+  /* Text shades for tinted badges / alerts — Proposed. The SRS status colours stay the backgrounds/icons; these darker
+     shades keep small coloured text >= 4.5:1 (WCAG AA). */
+  --color-success-ink: #15803d;
+  --color-info-ink: #1d4ed8;
+  --color-alert-ink: #b91c1c;
+  --color-pending-ink: #92400e;
+  --color-muted-ink: #4b5563;
+  --color-gold-ink: #7a5d00;
+
+  /* Table 25 — plot status & EMI indicator colours */
+  --color-plot-available: #16a34a;
+  --color-plot-reserved: #2563eb;
+  --color-plot-booked: #d4af37; /* Proposed */
+  --color-plot-sold: #dc2626;
+  --color-plot-blocked: #6b7280;
+  --color-plot-cancelled: #f87171; /* Proposed hex */
+  --color-emi-green: #16a34a;
+  --color-emi-orange: #f97316; /* Proposed hex */
+  --color-emi-yellow: #facc15; /* Proposed hex */
+  --color-emi-red: #dc2626;
+
+  /* Table 24 — font family */
+  --font-sans: var(--font-inter), system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04);
+  --shadow-pop: 0 8px 24px rgb(16 24 40 / 0.12);
+
+  --animate-rise: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade: fade 0.4s ease-out both;
+  --animate-hero: hero-drift 28s ease-in-out infinite alternate;
+  --animate-pop: pop 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-float: float 14s ease-in-out infinite alternate;
+  --animate-slide-in: slide-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes float {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(40px, 30px) scale(1.15);
+    }
+  }
+  --animate-nav-in: nav-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes nav-in {
+    from {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes hero-drift {
+    from {
+      transform: scale(1.02);
+    }
+    to {
+      transform: scale(1.09) translate(-1%, -0.5%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+  }
+  body {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-size: 14px; /* Table 24: normal text 14/400 */
+    font-weight: 400;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role="button"],
+  summary {
+    cursor: pointer;
+  }
+  /* Restrained motion: honour the OS setting everywhere. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+  /* Table 24: mobile input text 16px (prevents zoom on phones) */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  @media (min-width: 768px) {
+    input,
+    select,
+    textarea {
+      font-size: 14px;
+    }
+  }
+}
+
+/* Table 24 type scale */
+@utility text-page-heading {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+@utility text-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@utility text-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+@utility text-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+@utility text-kpi {
+  font-size: 28px; /* Proposed */
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+@utility text-hero-shadow {
+  text-shadow:
+    0 2px 4px rgb(0 0 0 / 0.35),
+    0 8px 28px rgb(0 0 0 / 0.45);
+}
+
+@utility text-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Slim, theme-matched scrollbar for the sidebar menu */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.3) transparent;
+}
+.sidebar-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.3);
+  border-radius: 9999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+
+/*
+ * Mobile card view for data tables (<Table cards>, src/components/ui/table.tsx). Below md each body row is a rounded
+ * card; each labelled cell (<Td label>) shows "label over value" in a two-column grid; unlabelled cells (title,
+ * actions, empty-state rows) span the full width. Deliberately unlayered so it overrides `hidden lg:table-cell` etc.
+ * on cells: every column is visible on a phone. At md+ nothing here applies and the table is unchanged.
+ */
+@media (width < 48rem) {
+  .table-cards,
+  .table-cards > tbody {
+    display: block;
+  }
+  .table-cards > thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .table-cards > tbody > tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    margin: 0.75rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-card);
+    box-shadow: var(--shadow-card);
+  }
+  .table-cards > tbody > tr > td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .table-cards > tbody > tr > td:not([data-label]),
+  .table-cards > tbody > tr > td[data-wide] {
+    grid-column: 1 / -1;
+  }
+  .table-cards > tbody > tr > td[data-card-title] {
+    order: -1;
+    font-weight: 500;
+  }
+  .table-cards > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    color: var(--color-muted);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .table-cards > tbody > tr > td[data-card-hidden] {
+    display: none;
+  }
+}
