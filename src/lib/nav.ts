@@ -179,7 +179,6 @@ export const NAV_REGISTRY: NavDef[] = [
     href: "/payments",
     icon: "payments",
     panels: ["admin"],
-    module: "accounts",
   },
   {
     key: "online_payments",
@@ -188,7 +187,6 @@ export const NAV_REGISTRY: NavDef[] = [
     href: "/online-payments",
     icon: "payments",
     panels: ["admin"],
-    module: "online_payments",
   },
   {
     key: "expenses",
@@ -362,7 +360,6 @@ export const NAV_REGISTRY: NavDef[] = [
     href: "/reports",
     icon: "reports",
     panels: ["admin"],
-    module: "reports",
   },
   {
     key: "users",

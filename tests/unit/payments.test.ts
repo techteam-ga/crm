@@ -230,7 +230,7 @@ describe("payment service", () => {
       },
     );
     await listPayments({ from: () => self } as never, { q: "Asha", page: 1 });
-    expect(selects[0]).toContain("customers!inner(name)");
+    expect(selects[0]).toContain("bookings!inner(customers!inner(name)");
   });
   it("paginates the customer ledger with a date range and reports the total (no silent 500-row cap)", async () => {
     const ranges: unknown[][] = [];

@@ -16,7 +16,7 @@ type Db = SupabaseClient<Database>;
 export const PAYMENT_PAGE_SIZE = 25;
 
 const COLS =
-  "id, booking_id, customer_id, amount, txn_ref, payment_date, source, created_at, payment_type:master_items!payments_payment_type_id_fkey(label), payment_mode:master_items!payments_payment_mode_id_fkey(label), customers!inner(name), receipt:receipts(id, receipt_no), reversal:payment_reversals(reversed_at, reason), allocation:emi_allocations(emi_instalments(seq)), bookings!inner(plots!inner(plot_no, project_id, projects(name)))";
+  "id, booking_id, customer_id, amount, txn_ref, payment_date, source, created_at, payment_type:master_items!payments_payment_type_id_fkey(label), payment_mode:master_items!payments_payment_mode_id_fkey(label), receipt:receipts(id, receipt_no), reversal:payment_reversals(reversed_at, reason), allocation:emi_allocations(emi_instalments(seq)), bookings!inner(customers!inner(name), plots!inner(plot_no, project_id, projects(name)))";
 
 type Alloc = { emi_instalments: { seq: number } | { seq: number }[] | null };
 type Row = {
@@ -30,11 +30,13 @@ type Row = {
   created_at: string;
   payment_type: { label: string } | null;
   payment_mode: { label: string } | null;
-  customers: { name: string } | null;
+  /** Kept optional for legacy/test-shaped rows; live queries read the booking relation. */
+  customers?: { name: string } | null;
   receipt?: { id: string; receipt_no: string } | { id: string; receipt_no: string }[] | null;
   reversal?: { reversed_at: string; reason: string } | { reversed_at: string; reason: string }[] | null;
   allocation?: Alloc | Alloc[] | null;
   bookings: {
+    customers?: { name: string } | null;
     plots: { plot_no: string; project_id: string; projects: { name: string } | null } | null;
   } | null;
 };
@@ -52,7 +54,7 @@ export const toPaymentDto = (r: Row): PaymentView => {
     id: r.id,
     bookingId: r.booking_id,
     customerId: r.customer_id,
-    customerName: r.customers?.name ?? null,
+    customerName: r.bookings?.customers?.name ?? r.customers?.name ?? null,
     projectName: r.bookings?.plots?.projects?.name ?? null,
     plotNo: r.bookings?.plots?.plot_no ?? null,
     amount: r.amount,
@@ -87,7 +89,7 @@ export type PaymentFilters = {
 function paymentFilter<T>(q: T, f: PaymentFilters): T {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let r: any = q;
-  if (f.q && safe(f.q)) r = r.ilike("customers.name", `%${safe(f.q)}%`);
+  if (f.q && safe(f.q)) r = r.ilike("bookings.customers.name", `%${safe(f.q)}%`);
   if (f.project) r = r.eq("bookings.plots.project_id", f.project);
   if (f.mode) r = r.eq("payment_mode_id", f.mode);
   if (f.type) r = r.eq("payment_type_id", f.type);

@@ -12,7 +12,21 @@ import { queryParams } from "../query-params";
 export const metadata: Metadata = { title: "Online Payments" };
 
 export default async function OnlinePaymentsPage({ searchParams }: PageProps<"/online-payments">) {
-  const session = await requirePageSession({ module: "online_payments", panels: ACCOUNTS_PANELS });
+  const session = await requirePageSession({ panels: ACCOUNTS_PANELS });
+  if (!can(session.access, "online_payments", "view")) {
+    return (
+      <div>
+        <PageHeader
+          title="Online Payments"
+          description="Online gateway transactions and their status."
+        />
+        <p className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
+          Online Payments is visible, but your role does not have permission to view gateway transactions.
+          The gateway can be configured later without changing this navigation.
+        </p>
+      </div>
+    );
+  }
   const parsed = gatewayListQuerySchema.safeParse(
     queryParams(await searchParams, ["status", "q", "project", "from", "to", "page"]),
   );

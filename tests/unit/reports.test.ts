@@ -167,7 +167,7 @@ describe("route and source guarantees", () => {
     expect(code).not.toMatch(/(role\.name|roleName)\s*[!=]==?\s*["']/);
     expect(code).not.toMatch(/["'](Super Admin|Management|Sales Admin|Property Advisor)["']/);
   });
-  it("Reports is in the nav behind the reports module", () => {
-    expect(read("src/lib/nav.ts")).toMatch(/key: "reports"[\s\S]*?href: "\/reports"[\s\S]*?module: "reports"/);
+  it("Reports is visible to admin users even before report permissions are configured", () => {
+    expect(read("src/lib/nav.ts")).toMatch(/key: "reports"[\s\S]*?href: "\/reports"[\s\S]*?panels: \["admin"\]/);
   });
 });

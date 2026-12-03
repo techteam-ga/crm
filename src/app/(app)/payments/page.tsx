@@ -17,7 +17,19 @@ import { queryParams } from "../query-params";
 export const metadata: Metadata = { title: "Payments" };
 
 export default async function PaymentsPage({ searchParams }: PageProps<"/payments">) {
-  const session = await requirePageSession({ module: "accounts", panels: ACCOUNTS_PANELS });
+  const session = await requirePageSession({ panels: ACCOUNTS_PANELS });
+  const canViewPayments = can(session.access, "accounts", "view");
+  if (!canViewPayments) {
+    return (
+      <div>
+        <PageHeader title="Payments" description="Payments recorded against bookings." />
+        <PaymentsTabs active="payments" />
+        <p className="rounded-lg border border-border bg-card p-6 text-sm text-muted-foreground">
+          You can see the Payments area, but your role does not have permission to view payment records.
+        </p>
+      </div>
+    );
+  }
   const raw = queryParams(await searchParams, ["q", "project", "mode", "type", "from", "to", "page"]);
   const parsed = paymentListQuerySchema.safeParse(raw);
   const filters = parsed.success ? parsed.data : { page: 1 };

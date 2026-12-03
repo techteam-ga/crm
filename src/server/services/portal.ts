@@ -319,7 +319,7 @@ export async function payChoices(
 
 // ---- Advisor own-scope finance (G13): read-only, RLS decides which bookings (bookings I sold; downline with scope self_downline) --------------
 const ADVISOR_PAYMENT_COLS =
-  "id, booking_id, customer_id, amount, txn_ref, payment_date, source, created_at, payment_type:master_items!payments_payment_type_id_fkey(label), payment_mode:master_items!payments_payment_mode_id_fkey(label), customers(name), receipt:receipts(id, receipt_no), allocation:emi_allocations(emi_instalments(seq)), bookings!inner(plots!inner(plot_no, project_id, projects(name)))";
+  "id, booking_id, customer_id, amount, txn_ref, payment_date, source, created_at, payment_type:master_items!payments_payment_type_id_fkey(label), payment_mode:master_items!payments_payment_mode_id_fkey(label), receipt:receipts(id, receipt_no), allocation:emi_allocations(emi_instalments(seq)), bookings!inner(customers(name), plots!inner(plot_no, project_id, projects(name)))";
 
 /**
  * My Payments (advisor): payments of bookings the caller sold. The customer embed is a LEFT join on purpose: a customer introduced by another advisor

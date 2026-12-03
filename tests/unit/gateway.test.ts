@@ -343,7 +343,7 @@ describe("static hygiene (nothing secret in source, nothing real in the repo)", 
     expect(publics).not.toMatch(/pg\\\/(orders|callback|transactions|dev)/);
     for (const [p, text] of src)
       if (/FAKE_(KEY|WEBHOOK)_SECRET|FAKE_KEY_ID/.test(text))
-        expect(p).toMatch(/src\/server\/gateway\/|src\/app\/api\/v1\/pg\//);
+        expect(p.replaceAll("\\", "/")).toMatch(/src\/server\/gateway\/|src\/app\/api\/v1\/pg\//);
   });
   it("no client component imports server gateway code, the admin client or the service-role env", () => {
     for (const [p, text] of src) {

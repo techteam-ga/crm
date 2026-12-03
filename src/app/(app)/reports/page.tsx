@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Reports" };
 
 /** Reports landing (P33): forwards to the first report this viewer may open. */
 export default async function ReportsPage() {
-  const session = await requirePageSession({ module: "reports" });
+  const session = await requirePageSession({});
   const first = visibleReports(session.access)[0];
   if (first) redirect(`/reports/${first.key}`);
   return (
